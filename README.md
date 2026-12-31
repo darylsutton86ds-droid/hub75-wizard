@@ -1,6 +1,12 @@
 # HUB75 Wizard & Renderer
 
-**Look at the wall first.** In live mode, the wizard lights up each physical panel with its own number. Move the tiles on screen until the numbers match your wall. Leave the panels and cables where they are.
+**Turn multiple HUB75 RGB LED panels into one display with a Raspberry Pi 5.** Use the wizard to put every panel in the right place, fix upside-down or mirrored sections and match colours across different batches. You can do it all from your computer over SSH.
+
+The **renderer** reads your saved layout and splits each PNG image or RGB frame across the panels. Your app can draw one picture for the whole wall without knowing how the panels are wired.
+
+### Match the screen to your wall
+
+Each physical panel lights up with its own number. Move the numbered tiles in the wizard to match what you see. Leave the panels and cables where they are.
 
 <table>
   <tr>
@@ -198,11 +204,11 @@ Run **`hub75-wizard`** to reopen your saved layout with live output. The command
 
 ## Hardware tested
 
-We upgraded a Raspberry Pi 5 from RC2 to RC3 and tested the first-run wizard over SSH with a fresh profile. The general driver ran six 128 × 64 panels on three cables. The wall owner approved the setup and orientation workflow. Automated tests covered saving and reopening layouts. Physical HDMI, a clean OS install and other Pi models remain untested.
+We downloaded **RC3-1** from GitHub and installed it over RC3 on a Raspberry Pi 5 Model B. Six 128 × 64 panels on three cables formed one 256 × 192 display. We used the specialised 60 Hz setting with 11-bit PWM and a copy of the saved calibration.
 
-The first release candidate ran on a Raspberry Pi 5 with six 128 × 64 panels, three parallel chains, 1/32 scan and a 256 × 192 canvas. With 11-bit PWM, the driver reported a 60 Hz scan rate. Steady grey, a moving bar, a moving gradient and Neon Run passed visual checks on that wall.
+The renderer delivered 1,320 frames. The socket server then acknowledged another 240 frames at 60 fps. On the wall, grey was steady, both moving bars stayed straight across panel joins, the gradient was clean and Neon Run looked smooth.
 
-The two packages in this release use the tested RC3 wizard, renderer and LED output binaries. We verified the split packages on the Pi with simulated installation, driver rebuilds, SSH controls and a saved layout. The new socket server passed software tests. It reports zero when no refresh measurement is available. The repackaged download still needs a live wall test.
+We also verified that a fresh profile opens **Panel setup** in SSH preview mode. The tests covered saving and reopening layouts. The socket server reports zero when a refresh measurement is unavailable. Physical HDMI, a clean OS installation and other Pi models remain untested.
 
 ## Free use and commercial enquiries
 

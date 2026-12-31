@@ -1,0 +1,20 @@
+# Documentation and application terms only. Release binaries are separate.
+*
+!/.gitignore
+!/README.md
+!/APPLICATION.md
+!/DRIVER.md
+!/screenshots/
+!/screenshots/editor.png
+!/screenshots/colour.png
+!/screenshots/neon.png
+!/screenshots/setup.png
+!/screenshots/powershell-connect.png
+!/screenshots/powershell-editor.png
+!/screenshots/powershell-setup.png
+!/screenshots/powershell-colour.png
+!/screenshots/powershell-neon.png
+!/screenshots/powershell-before.png
+!/screenshots/powershell-after.png
+!/screenshots/wall-numbers.png
+!/screenshots/powershell-matched.png

@@ -1,5 +1,14 @@
 # HUB75 Wizard & Renderer
 
+Choose the controller connected to your LED panels.
+
+| Controller | Get started |
+| --- | --- |
+| **ESP32 over USB** | [Windows x64 app and illustrated setup guide](ESP32.md) · [Download the preview](https://github.com/darylsutton86ds-droid/hub75-wizard/releases/download/esp32-v0.2.0-preview.1/ESP32-HUB75-Wizard-0.2-Windows-x64.zip) |
+| **Raspberry Pi 5** | [Install the wizard and renderer](#install-on-a-raspberry-pi) · [Download for Pi 5](https://github.com/darylsutton86ds-droid/hub75-wizard/releases/download/v0.9.0-rc.3-1/hub75-pi5-arm64.zip) |
+
+## Raspberry Pi 5
+
 **Turn multiple HUB75 RGB LED panels into one display with a Raspberry Pi 5.** Use the wizard to put every panel in the right place, fix upside-down or mirrored sections and match colours across different batches. You can do it all from your computer over SSH.
 
 The **renderer** reads your saved layout and splits each PNG image or RGB frame across the panels. Your app can draw one picture for the whole wall without knowing how the panels are wired.

@@ -1,4 +1,4 @@
-# Documentation and application terms only. Release binaries are separate.
+# Public website, guides and terms only. Release binaries are separate.
 *
 !/.gitignore
 !/README.md
@@ -21,3 +21,19 @@
 !/ESP32.md
 !/screenshots/esp32-layout.png
 !/screenshots/esp32-neon.png
+!/docs/
+!/docs/assets/
+!/docs/.nojekyll
+!/docs/assets/esp32-layout.png
+!/docs/assets/esp32-neon.png
+!/docs/assets/mark.svg
+!/docs/assets/OFL.txt
+!/docs/assets/powershell-matched.png
+!/docs/assets/share.png
+!/docs/assets/space.woff2
+!/docs/assets/sunset.png
+!/docs/assets/wall-numbers.png
+!/docs/index.html
+!/docs/sitemap.xml
+!/docs/style.css
+!/docs/wall.js

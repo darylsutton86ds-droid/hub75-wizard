@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HUB75 Wizard – RGB LED matrix setup for ESP32 and Raspberry Pi 5</title>
+  <meta name="description" content="Download HUB75 Wizard for ESP32 over USB on Windows or Raspberry Pi 5. Arrange RGB LED panels, fix rotation, match colours and test motion across joins.">
+  <meta name="theme-color" content="#0a0d13">
+  <link rel="canonical" href="https://darylsutton86ds-droid.github.io/hub75-wizard/">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/space.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darylsutton86ds-droid.github.io/hub75-wizard/">
+  <meta property="og:title" content="HUB75 Wizard • Many panels. One picture.">
+  <meta property="og:description" content="Set up your RGB LED wall with an ESP32 or Raspberry Pi 5. Get both downloads and illustrated setup guides.">
+  <meta property="og:image" content="https://darylsutton86ds-droid.github.io/hub75-wizard/assets/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="HUB75 Wizard and a pixel sunset across six LED panels">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","name":"HUB75 Wizard","url":"https://darylsutton86ds-droid.github.io/hub75-wizard/",
+   "description":"RGB LED matrix layout and calibration for ESP32 and Raspberry Pi 5.",
+   "mainEntity":[
+     {"@type":"SoftwareApplication","name":"ESP32 HUB75 Wizard for Windows","operatingSystem":"Windows x64","applicationCategory":"UtilitiesApplication","softwareVersion":"0.2 Preview","downloadUrl":"https://github.com/darylsutton86ds-droid/hub75-wizard/releases/download/esp32-v0.2.0-preview.1/ESP32-HUB75-Wizard-0.2-Windows-x64.zip","license":"https://github.com/darylsutton86ds-droid/hub75-wizard/blob/main/APPLICATION.md","description":"Map HUB75E panels over USB or plan a layout offline. Free for non-commercial use."},
+     {"@type":"SoftwareApplication","name":"HUB75 Wizard and Renderer for Raspberry Pi 5","operatingSystem":"Raspberry Pi OS Trixie 64-bit","applicationCategory":"UtilitiesApplication","softwareVersion":"0.9.0 RC3-1","downloadUrl":"https://github.com/darylsutton86ds-droid/hub75-wizard/releases/download/v0.9.0-rc.3-1/hub75-pi5-arm64.zip","license":"https://github.com/darylsutton86ds-droid/hub75-wizard/blob/main/APPLICATION.md","description":"Configure panels over SSH or on the Pi desktop and render PNG images or RGB frames. Free for non-commercial use."}
+   ]}
+  </script>
+  <script defer src="wall.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q9 3 2 4v15q7-1 10 2 3-3 10-2V4q-7-1-10 2v15"/></symbol>
+ <symbol id="git" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .7A11.5 11.5 0 0 0 8.4 23c.6.1.8-.25.8-.56v-2.15c-3.4.74-4.11-1.46-4.11-1.46-.54-1.43-1.36-1.8-1.36-1.8-1.1-.75.09-.74.09-.74 1.22.08 1.86 1.24 1.86 1.24 1.08 1.88 2.86 1.34 3.56 1.01.09-.78.42-1.31.76-1.61-2.71-.31-5.56-1.36-5.56-6.05 0-1.34.48-2.43 1.26-3.28-.13-.32-.54-1.56.12-3.24 0 0 1.03-.33 3.35 1.25a11.6 11.6 0 0 1 6.1 0c2.33-1.58 3.35-1.25 3.35-1.25.67 1.68.25 2.92.13 3.24a4.75 4.75 0 0 1 1.26 3.28c0 4.7-2.86 5.74-5.57 6.04.44.38.82 1.12.82 2.25v3.48c0 .32.21.68.83.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+ <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3m6-3v3m-6 14v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+ <symbol id="board" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h6v6H6zM17 8h5v3h-5zm0 6h5v3h-5zM6 17h.1m3 0h.1m3 0h.1"/></symbol>
+ <symbol id="sun" viewBox="0 0 24 24"><path d="M2 16h20M5 20h14M6 16a6 6 0 0 1 12 0M12 3v3M3 7l2 2m16-2-2 2"/></symbol>
+ <symbol id="tiles" viewBox="0 0 24 24"><path d="M4 4h6v6H4zm10 0h6v6h-6zM4 14h6v6H4zm10 0h6v6h-6z"/></symbol>
+ <symbol id="bar" viewBox="0 0 24 24"><path d="M5 5v14M10 5v14m5-12 5 5-5 5"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8z" fill="currentColor"/></symbol>
+</svg>
+<a href="#main" class="skip">Skip to content</a>
+<header>
+ <div class="wrap top">
+  <a class="brand" href="#main"><img src="assets/mark.svg" width="31" height="31" alt=""><b>HUB75</b> Wizard</a>
+  <nav aria-label="Main"><a href="#downloads">Downloads</a><a href="#setup">How it works</a><a href="#faq">FAQ</a></nav>
+  <a class="git" href="https://github.com/darylsutton86ds-droid/hub75-wizard"><svg><use href="#git"/></svg>GitHub<svg><use href="#out"/></svg></a>
+ </div>
+</header>
+<main id="main">
+ <div class="hero">
+  <div class="wrap intro">
+   <div class="pitch">
+    <p class="eyebrow">HUB75 LED matrix setup</p>
+    <h1>Many panels.<br><span>One picture.</span></h1>
+    <p class="lead">Set up your LED wall with ESP32 or Raspberry&nbsp;Pi&nbsp;5. Drag panels into place, fix their orientation and match colours in real time.</p>
+    <div class="actions">
+     <a href="#downloads" class="btn"><svg><use href="#download"/></svg>Get the wizard</a>
+     <a href="#setup" class="btn outline"><svg><use href="#book"/></svg>Setup guides</a>
+    </div>
+    <p class="fine">Free for <a href="https://github.com/darylsutton86ds-droid/hub75-wizard/blob/main/APPLICATION.md">non-commercial use</a>.</p>
+   </div>
+   <div class="player" role="group" aria-label="Interactive LED wall preview">
+    <div class="frame">
+     <div class="screen">
+      <img id="poster" src="assets/sunset.png" width="768" height="576" alt="A sunset reflected in a mountain lake across six LED panels">
+      <canvas hidden width="768" height="576" id="wall" role="img" aria-label="Sunset on a simulated LED wall with six panels"></canvas>
+      <div class="joints"></div>
+     </div>
+    </div>
+    <div class="controls" hidden>
+     <div role="group" class="modes" aria-label="Preview pattern">
+      <button data-mode="sunset" aria-pressed="true"><svg><use href="#sun"/></svg>Sunset</button>
+      <button data-mode="numbers" aria-pressed="false"><svg><use href="#tiles"/></svg>Panel IDs</button>
+      <button data-mode="sweep" aria-pressed="false"><svg><use href="#bar"/></svg>Sweep</button>
+     </div>
+     <button id="motion" aria-label="Pause preview"><svg><use href="#pause"/></svg></button>
+    </div>
+   </div>
+  </div>
+ </div>
+ <section class="wrap area" id="downloads">
+  <h2>Choose your controller</h2>
+  <div class="products">
+   <article id="esp32">
+    <div class="model"><svg><use href="#chip"/></svg><h3>ESP32</h3><span class="version">Preview 0.2</span></div>
+    <p>Connect a classic 4 MB ESP32 over USB. The Windows app includes the wizard, wiring guide, firmware installer and offline demo.</p>
+    <dl>
+     <dt>Computer</dt><dd>Windows x64, WebView2 and a USB serial driver</dd>
+     <dt>Panels</dt><dd>128 × 64 HUB75E, 1/32 scan, E on pin&nbsp;8</dd>
+     <dt>Capacity</dt><dd>Up to six panels on one chain with firmware&nbsp;5, depending on memory</dd>
+    </dl>
+    <p class="caution">This preview is unsigned. One and two panels were tested on firmware 4. Firmware 5 still needs hardware testing. Use a spare board for the first install.</p>
+    <a class="btn" href="https://github.com/darylsutton86ds-droid/hub75-wizard/releases/download/esp32-v0.2.0-preview.1/ESP32-HUB75-Wizard-0.2-Windows-x64.zip" aria-label="Download for Windows x64, ESP32 Wizard ZIP"><svg><use href="#download"/></svg>Download for Windows <small>ZIP · 23.8 MB</small></a>
+    <div class="more"><a href="https://github.com/darylsutton86ds-droid/hub75-wizard/blob/main/ESP32.md">ESP32 setup guide <svg><use href="#out"/></svg></a><a href="https://github.com/darylsutton86ds-droid/hub75-wizard/releases/tag/esp32-v0.2.0-preview.1" aria-label="Release notes for ESP32">Release notes</a><a href="https://github.com/darylsutton86ds-droid/hub75-wizard/releases/download/esp32-v0.2.0-preview.1/SHA256SUMS.txt" aria-label="SHA-256 for ESP32">SHA-256</a></div>
+   </article>
+   <article id="pi">
+    <div class="model"><svg><use href="#board"/></svg><h3>Raspberry Pi 5</h3><span class="version">RC3-1</span></div>
+    <p>Set up the wall over SSH or on the Pi desktop. The included renderer displays PNG images and RGB frames using your saved layout.</p>
+    <dl>
+     <dt>Computer</dt><dd>Pi 5 Model B, 64-bit Raspberry Pi OS Trixie</dd>
+     <dt>Adapter</dt><dd>HUB75 with the regular pin layout</dd>
+     <dt>Setup</dt><dd>Over SSH, no monitor required</dd>
+    </dl>
+    <p class="caution">Tested at 60 Hz on six 128 × 64 panels across three chains with custom timing. Refresh rates depend on the hardware and layout.</p>
+    <a class="btn" href="https://github.com/darylsutton86ds-droid/hub75-wizard/releases/download/v0.9.0-rc.3-1/hub75-pi5-arm64.zip" aria-label="Download for Pi 5, wizard and renderer ZIP"><svg><use href="#download"/></svg>Download for Pi 5 <small>ZIP · 512 KB</small></a>
+    <div class="more"><a href="https://github.com/darylsutton86ds-droid/hub75-wizard#install-on-a-raspberry-pi">Pi setup guide <svg><use href="#out"/></svg></a><a href="https://github.com/darylsutton86ds-droid/hub75-wizard/releases/tag/v0.9.0-rc.3-1" aria-label="Release notes for Pi 5">Release notes</a><a href="https://github.com/darylsutton86ds-droid/hub75-wizard/releases/download/v0.9.0-rc.3-1/hub75-pi5-arm64.zip.sha256.txt" aria-label="SHA-256 for Pi 5">SHA-256</a></div>
+   </article>
+  </div>
+ </section>
+ <section id="setup" class="wrap area">
+  <h2>How it works</h2>
+  <div class="steps">
+   <div>
+    <h3>Match the numbers on the wall</h3>
+    <ol>
+     <li><b>Connect your controller.</b> Enter your panel details and the number of panels on each cable.</li>
+     <li><b>Look at the wall from the front.</b> Each panel shows its own number. Drag the matching tile into place and rotate or mirror it until it reads upright.</li>
+     <li><b>Check the joins.</b> Run a sweep, set the wall brightness and match up to 17 test colours per panel. Use <b>Save to ESP32</b> to keep changes after power-off. On the Pi, save a <code>.cfg</code> file for the renderer.</li>
+    </ol>
+    <div class="guides"><a href="https://github.com/darylsutton86ds-droid/hub75-wizard/blob/main/ESP32.md">ESP32 guide <svg><use href="#out"/></svg></a><a href="https://github.com/darylsutton86ds-droid/hub75-wizard#install-on-a-raspberry-pi">Raspberry Pi guide <svg><use href="#out"/></svg></a></div>
+   </div>
+   <figure>
+    <div class="views">
+     <a href="assets/esp32-layout.png"><img loading="lazy" src="assets/esp32-layout.png" width="1166" height="772" alt="Windows demo with six numbered panels and panel 1 in the top right"></a>
+     <a hidden href="assets/powershell-matched.png"><img loading="lazy" src="assets/powershell-matched.png" width="1023" height="768" alt="SSH layout editor with 5 and 6 on top, 1 and 2 in the middle, 3 and 4 below"></a>
+     <a hidden href="assets/wall-numbers.png"><img loading="lazy" src="assets/wall-numbers.png" width="1024" height="768" alt="The Pi’s captured LED output showing the same panel order as the SSH editor"></a>
+     <a hidden href="assets/esp32-neon.png"><img loading="lazy" src="assets/esp32-neon.png" width="1166" height="772" alt="Neon Run motion test in the Windows demo"></a>
+    </div>
+    <figcaption><div class="choices" aria-label="Wizard screenshots" role="group" hidden>
+     <button aria-pressed="true">Windows</button><button aria-pressed="false">Pi via SSH</button><button aria-pressed="false">Pi output</button><button aria-pressed="false">Neon Run</button>
+    </div><span id="caption" aria-live="polite">Windows demo with panel 1 at the top right.</span></figcaption>
+   </figure>
+  </div>
+ </section>
+ <section id="faq" class="wrap area questions">
+  <h2>FAQ</h2>
+  <div>
+   <details><summary>Can I try it without a wall?</summary><p>Yes. In the Windows app, select <b>Plan up to 64 panels in the demo</b>. That limit applies to offline planning only. On the Pi, run <code>hub75-wizard --mock</code> to preview a layout.</p></details>
+   <details><summary>Will it work on my board?</summary><p>The current downloads target a classic 4 MB ESP32 with 128 × 64 HUB75E panels or a Raspberry Pi 5 Model B with a regular HUB75 adapter. Other Pi models and the ESP32-S3 and C3 are outside this release. Check the <a href="#downloads">hardware requirements</a> before installing.</p></details>
+   <details><summary>Do I need to rewire my panels?</summary><p>If the panels already light up with their own numbers, leave the cables where they are. Swap the numbered tiles on screen. With a keyboard, use the arrows to select, Enter to pick up, arrows to move and Enter to drop.</p></details>
+   <details><summary>Will installing firmware replace my ESP32 program?</summary><p>Yes. If the board already runs the wizard, choose <b>Open wizard</b>. For a first installation, use a spare board and follow the <a href="https://github.com/darylsutton86ds-droid/hub75-wizard/blob/main/ESP32.md#connect-over-usb">USB instructions</a>. Keep flash backups private.</p></details>
+   <details><summary>Can I use it commercially?</summary><p>The original apps are free for non-commercial use. Commercial use requires a written agreement. See the <a href="https://github.com/darylsutton86ds-droid/hub75-wizard/blob/main/APPLICATION.md">application terms</a> or <a href="https://github.com/darylsutton86ds-droid/hub75-wizard/issues/new?title=Commercial%20enquiry">open a public enquiry</a> without private details. The <a href="https://github.com/darylsutton86ds-droid/hub75-wizard/blob/main/DRIVER.md">separate Pi driver</a> and third-party components retain their own licences.</p></details>
+  </div>
+ </section>
+</main>
+<footer><div class="wrap">
+ <a class="brand" href="#main"><img src="assets/mark.svg" width="24" height="24" alt=""><b>HUB75</b> Wizard</a>
+ <a href="https://github.com/darylsutton86ds-droid/hub75-wizard/issues">Report an issue</a><a href="https://github.com/darylsutton86ds-droid/hub75-wizard/blob/main/APPLICATION.md">Licence</a><a href="https://github.com/darylsutton86ds-droid/hub75-wizard">GitHub <svg><use href="#out"/></svg></a>
+</div></footer>
+</body></html>
